@@ -26,6 +26,7 @@ class OutgoingDefect extends Model
         'CW/LW Pendek',
         'CW/LW Bengkok',
         'Line Wire Putus',
+        'Double Cros Wire',
         'Lainnya',
     ];
 
