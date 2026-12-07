@@ -23,6 +23,9 @@ class OutgoingDefect extends Model
         'Packing Rusak',
         'Label Rusak',
         'Ukuran Tidak Sesuai',
+        'CW/LW Pendek',
+        'CW/LW Bengkok',
+        'Line Wire Putus',
         'Lainnya',
     ];
 
