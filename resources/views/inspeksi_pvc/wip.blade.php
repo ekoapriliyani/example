@@ -10,10 +10,10 @@
         </div>
     </x-slot>
 
-    <div class="py-8 bg-gray-50 min-h-screen">
-        <div class="max-w-5xl mx-auto sm:px-6 lg:px-8">
+    <div class="min-h-screen bg-gray-50 py-8">
+        <div class="mx-auto max-w-5xl sm:px-6 lg:px-8">
             <div
-                class="mb-6 rounded-xl border-l-4 border-blue-500 bg-blue-50 p-4 shadow-sm flex items-center justify-between">
+                class="mb-6 flex items-center justify-between rounded-xl border-l-4 border-blue-500 bg-blue-50 p-4 shadow-sm">
                 <div class="flex items-center">
                     <div class="flex-shrink-0">
                         <svg class="h-5 w-5 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
@@ -26,17 +26,17 @@
                         <p class="text-sm font-medium text-blue-800">
                             Sedang menginput data WIP untuk transaksi nomor:
                             <span
-                                class="bg-blue-200 text-blue-900 px-2 py-0.5 rounded font-mono font-bold">{{ $inspeksi_pvc->nomor_inspeksi }}</span>
+                                class="rounded bg-blue-200 px-2 py-0.5 font-mono font-bold text-blue-900">{{ $inspeksi_pvc->nomor_inspeksi }}</span>
                         </p>
                     </div>
                 </div>
             </div>
 
-            <div class="bg-white overflow-hidden shadow-lg sm:rounded-xl border border-gray-200">
+            <div class="overflow-hidden border border-gray-200 bg-white shadow-lg sm:rounded-xl">
 
-                <div class="bg-indigo-600 px-8 py-6 border-b border-gray-200">
+                <div class="border-b border-gray-200 bg-indigo-600 px-8 py-6">
                     <h2 class="text-xl font-bold text-white">Input Pencatatan Data WIP</h2>
-                    <p class="text-sm text-indigo-100 mt-1">
+                    <p class="mt-1 text-sm text-indigo-100">
                         Silakan lengkapi parameter material, temperatur mesin, dan item detail inspeksi.
                     </p>
                 </div>
@@ -48,8 +48,8 @@
                         <input type="hidden" name="inspeksi_pvc_id" value="{{ $inspeksi_pvc->id }}">
                         <input type="hidden" name="user_id" value="{{ auth()->id() }}">
 
-                        <div class="bg-gray-50 p-6 rounded-lg border border-gray-100">
-                            <h3 class="text-md font-semibold text-gray-700 mb-4 border-b pb-2">Log Material & Personel
+                        <div class="rounded-lg border border-gray-100 bg-gray-50 p-6">
+                            <h3 class="text-md mb-4 border-b pb-2 font-semibold text-gray-700">Log Material & Personel
                             </h3>
                             <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                                 {{-- KOLOM NOMOR MATERIAL 1 + SCANNER --}}
@@ -61,7 +61,7 @@
                                             placeholder="Masukkan atau scan kode" />
 
                                         <button type="button" id="btn-scan-1"
-                                            class="inline-flex items-center rounded-lg border border-transparent bg-indigo-600 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white ring-indigo-300 transition duration-150 ease-in-out hover:bg-indigo-700 focus:outline-none shadow-sm">
+                                            class="inline-flex items-center rounded-lg border border-transparent bg-indigo-600 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white shadow-sm ring-indigo-300 transition duration-150 ease-in-out hover:bg-indigo-700 focus:outline-none">
                                             <svg class="h-5 w-5" fill="none" stroke="currentColor"
                                                 viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -80,7 +80,7 @@
                                             <span class="text-sm font-semibold text-gray-700">Kamera Scanner Kawat
                                                 Aktif</span>
                                             <button type="button" id="btn-close-scanner-1"
-                                                class="text-xs text-red-600 hover:underline font-medium">Tutup
+                                                class="text-xs font-medium text-red-600 hover:underline">Tutup
                                                 Kamera</button>
                                         </div>
                                         <div id="reader-1"
@@ -106,7 +106,7 @@
                                             placeholder="Masukkan atau scan kode" />
 
                                         <button type="button" id="btn-scan-2"
-                                            class="inline-flex items-center rounded-lg border border-transparent bg-indigo-600 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white ring-indigo-300 transition duration-150 ease-in-out hover:bg-indigo-700 focus:outline-none shadow-sm">
+                                            class="inline-flex items-center rounded-lg border border-transparent bg-indigo-600 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white shadow-sm ring-indigo-300 transition duration-150 ease-in-out hover:bg-indigo-700 focus:outline-none">
                                             <svg class="h-5 w-5" fill="none" stroke="currentColor"
                                                 viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -125,7 +125,7 @@
                                             <span class="text-sm font-semibold text-gray-700">Kamera Scanner Bubuk
                                                 Aktif</span>
                                             <button type="button" id="btn-close-scanner-2"
-                                                class="text-xs text-red-600 hover:underline font-medium">Tutup
+                                                class="text-xs font-medium text-red-600 hover:underline">Tutup
                                                 Kamera</button>
                                         </div>
                                         <div id="reader-2"
@@ -138,8 +138,8 @@
                             </div>
                         </div>
 
-                        <div class="bg-gray-50 p-6 rounded-lg border border-gray-100">
-                            <h3 class="text-md font-semibold text-gray-700 mb-4 border-b pb-2">Monitoring Parameter
+                        <div class="rounded-lg border border-gray-100 bg-gray-50 p-6">
+                            <h3 class="text-md mb-4 border-b pb-2 font-semibold text-gray-700">Monitoring Parameter
                                 Temperatur</h3>
                             <div class="grid grid-cols-2 gap-6 md:grid-cols-5">
                                 @foreach (['c1' => 'Cylinder 1', 'c2' => 'Cylinder 2', 'c3' => 'Cylinder 3', 'c4' => 'Cylinder 4', 'ch' => 'Cross Head'] as $name => $label)
@@ -147,7 +147,7 @@
                                         <x-input-label for="{{ $name }}" :value="__($label)" />
                                         <div class="relative mt-1">
                                             <x-text-input id="{{ $name }}" name="{{ $name }}"
-                                                type="number" step="0.01" class="block w-full pr-10 py-3"
+                                                type="number" step="0.01" class="block w-full py-3 pr-10"
                                                 :value="old($name)" required placeholder="0.00" />
                                             <div
                                                 class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-sm font-semibold text-gray-400">
@@ -160,15 +160,15 @@
                             </div>
                         </div>
 
-                        <div class="bg-gray-50 p-6 rounded-lg border border-gray-100">
-                            <h3 class="text-md font-semibold text-gray-700 mb-4 border-b pb-2">Dimensi & Pengujian
+                        <div class="rounded-lg border border-gray-100 bg-gray-50 p-6">
+                            <h3 class="text-md mb-4 border-b pb-2 font-semibold text-gray-700">Dimensi & Pengujian
                                 Fisik</h3>
                             <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
                                 <div>
                                     <x-input-label for="d_kawat_inti" :value="__('Diameter Kawat Inti')" />
                                     <div class="relative mt-1">
                                         <x-text-input id="d_kawat_inti" name="d_kawat_inti" type="number"
-                                            step="0.01" class="block w-full pr-12 py-3" :value="old('d_kawat_inti')" required
+                                            step="0.01" class="block w-full py-3 pr-12" :value="old('d_kawat_inti')" required
                                             placeholder="0.00" />
                                         <div
                                             class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-sm text-gray-400">
@@ -181,7 +181,7 @@
                                     <x-input-label for="d_kawat_pvc" :value="__('Diameter Kawat PVC/HDPE')" />
                                     <div class="relative mt-1">
                                         <x-text-input id="d_kawat_pvc" name="d_kawat_pvc" type="number"
-                                            step="0.01" class="block w-full pr-12 py-3" :value="old('d_kawat_pvc')" required
+                                            step="0.01" class="block w-full py-3 pr-12" :value="old('d_kawat_pvc')" required
                                             placeholder="0.00" />
                                         <div
                                             class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-sm text-gray-400">
@@ -194,7 +194,7 @@
                                     <x-input-label for="penyimpangan" :value="__('Penyimpangan')" />
                                     <div class="relative mt-1">
                                         <x-text-input id="penyimpangan" name="penyimpangan" type="number"
-                                            step="0.01" class="block w-full pr-12 py-3" :value="old('penyimpangan')" required
+                                            step="0.01" class="block w-full py-3 pr-12" :value="old('penyimpangan')" required
                                             placeholder="0.00" />
                                         <div
                                             class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-sm text-gray-400">
@@ -206,8 +206,8 @@
                                 <div>
                                     <x-input-label for="warna" :value="__('Warna')" />
                                     <select id="warna" name="warna"
-                                        class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500 py-3">
-                                        @foreach (['Abu-Abu', 'Biru', 'Hijau', 'Hitam', 'Putih'] as $w)
+                                        class="mt-1 block w-full rounded-md border-gray-300 py-3 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                        @foreach (['Abu-Abu', 'Biru', 'Hijau', 'Hitam', 'Putih', 'Orange'] as $w)
                                             <option value="{{ $w }}"
                                                 {{ old('warna') == $w ? 'selected' : '' }}>{{ $w }}
                                             </option>
@@ -219,7 +219,7 @@
                                 <div>
                                     <x-input-label for="uji_lilit" :value="__('Uji Lilit')" />
                                     <select id="uji_lilit" name="uji_lilit"
-                                        class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500 py-3">
+                                        class="mt-1 block w-full rounded-md border-gray-300 py-3 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                                         <option value="OK" {{ old('uji_lilit') == 'OK' ? 'selected' : '' }}>OK
                                         </option>
                                         <option value="NG" {{ old('uji_lilit') == 'NG' ? 'selected' : '' }}>NG
@@ -232,7 +232,7 @@
                                     <x-input-label for="uji_kerekatan" :value="__('Uji Kerekatan')" />
                                     <div class="relative mt-1">
                                         <x-text-input id="uji_kerekatan" name="uji_kerekatan" type="number"
-                                            step="0.01" class="block w-full pr-12 py-3" :value="old('uji_kerekatan')"
+                                            step="0.01" class="block w-full py-3 pr-12" :value="old('uji_kerekatan')"
                                             placeholder="0.00" />
                                         <div
                                             class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-sm text-gray-400">
@@ -244,8 +244,9 @@
                                 <div>
                                     <x-input-label for="elongation" :value="__('Elongation')" />
                                     <div class="relative mt-1">
-                                        <x-text-input id="elongation" name="elongation" type="number" step="0.01"
-                                            class="block w-full pr-12 py-3" :value="old('elongation')" placeholder="0.00" />
+                                        <x-text-input id="elongation" name="elongation" type="number"
+                                            step="0.01" class="block w-full py-3 pr-12" :value="old('elongation')"
+                                            placeholder="0.00" />
                                         <div
                                             class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-sm text-gray-400">
                                             mm</div>
@@ -256,7 +257,7 @@
                                 <div>
                                     <x-input-label for="visual" :value="__('Visual')" />
                                     <select id="visual" name="visual"
-                                        class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500 py-3">
+                                        class="mt-1 block w-full rounded-md border-gray-300 py-3 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                                         <option value="OK" {{ old('visual') == 'OK' ? 'selected' : '' }}>OK
                                         </option>
                                         <option value="NG" {{ old('visual') == 'NG' ? 'selected' : '' }}>NG
@@ -268,12 +269,13 @@
                                 <div>
                                     <x-input-label for="status" :value="__('Status')" />
                                     <select id="status" name="status"
-                                        class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500 py-3">
+                                        class="mt-1 block w-full rounded-md border-gray-300 py-3 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                                         <option value="OK" {{ old('status') == 'OK' ? 'selected' : '' }}>OK
                                         </option>
                                         <option value="NG" {{ old('status') == 'NG' ? 'selected' : '' }}>NG
                                         </option>
-                                        <option value="REJECT" {{ old('status') == 'REJECT' ? 'selected' : '' }}>REJECT
+                                        <option value="REJECT" {{ old('status') == 'REJECT' ? 'selected' : '' }}>
+                                            REJECT
                                         </option>
                                     </select>
                                     <x-input-error class="mt-2" :messages="$errors->get('status')" />
@@ -281,17 +283,17 @@
                             </div>
                         </div>
 
-                        <div class="bg-gray-50 p-6 rounded-lg border border-gray-100">
-                            <h3 class="text-md font-semibold text-gray-700 mb-4 border-b pb-2">Form Rincian Deviasi /
+                        <div class="rounded-lg border border-gray-100 bg-gray-50 p-6">
+                            <h3 class="text-md mb-4 border-b pb-2 font-semibold text-gray-700">Form Rincian Deviasi /
                                 Detail Inspeksi</h3>
 
                             <div id="detail-wrapper" class="space-y-4">
                                 <div
-                                    class="grid grid-cols-1 gap-4 md:grid-cols-3 items-end bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                                    class="grid grid-cols-1 items-end gap-4 rounded-lg border border-gray-200 bg-white p-4 shadow-sm md:grid-cols-3">
                                     <div>
                                         <x-input-label for="detail_description_0" :value="__('Description 1')" class="mb-1" />
                                         <select id="detail_description_0" name="detail_description[]"
-                                            class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 py-2.5 text-sm">
+                                            class="block w-full rounded-md border-gray-300 py-2.5 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                                             <option value="">-- Pilih Detail --</option>
                                             <option value="OK">OK</option>
                                             <option value="LAS (LEPAS/TIDAK NGELAS)">LAS (LEPAS/TIDAK NGELAS)</option>
@@ -324,7 +326,7 @@
                                         <x-input-label for="detail_description2_0" :value="__('Description 2 (Opsional)')"
                                             class="mb-1" />
                                         <select id="detail_description2_0" name="detail_description2[]"
-                                            class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 py-2.5 text-sm">
+                                            class="block w-full rounded-md border-gray-300 py-2.5 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                                             <option value="">-- Pilih Detail --</option>
                                             <option value="OK">OK</option>
                                             <option value="LAS (LEPAS/TIDAK NGELAS)">LAS (LEPAS/TIDAK NGELAS)</option>
@@ -363,8 +365,8 @@
 
                             <div class="mt-4 flex justify-start">
                                 <button type="button" id="add-detail"
-                                    class="inline-flex items-center rounded-lg bg-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-300 transition-all shadow-sm">
-                                    <svg class="h-4 w-4 mr-1.5" fill="none" stroke="currentColor"
+                                    class="inline-flex items-center rounded-lg bg-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 shadow-sm transition-all hover:bg-gray-300">
+                                    <svg class="mr-1.5 h-4 w-4" fill="none" stroke="currentColor"
                                         viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M12 4v16m8-8H4"></path>
@@ -375,12 +377,12 @@
 
                             <div class="mt-6 border-t border-gray-200 pt-6">
                                 <x-input-label for="files" :value="__('Upload Evidence / Gambar Pendukung')" class="mb-2" />
-                                <div class="flex items-center justify-center w-full">
+                                <div class="flex w-full items-center justify-center">
                                     <label
-                                        class="flex flex-col items-center justify-center w-full h-32 border-2 border-gray-300 border-dashed rounded-xl cursor-pointer bg-white hover:bg-gray-50 transition-all">
+                                        class="flex h-32 w-full cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 bg-white transition-all hover:bg-gray-50">
                                         <div
-                                            class="flex flex-col items-center justify-center pt-5 pb-6 text-center px-4">
-                                            <svg class="w-8 h-8 mb-2 text-gray-400" fill="none"
+                                            class="flex flex-col items-center justify-center px-4 pb-6 pt-5 text-center">
+                                            <svg class="mb-2 h-8 w-8 text-gray-400" fill="none"
                                                 stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                     d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12">
@@ -388,7 +390,7 @@
                                             </svg>
                                             <p class="text-sm text-gray-500"><span class="font-semibold">Tap untuk
                                                     memilih file</span> gambar atau dokumen penunjang</p>
-                                            <p class="text-xs text-gray-400 mt-1">Format: Images, PDF, Word, Excel
+                                            <p class="mt-1 text-xs text-gray-400">Format: Images, PDF, Word, Excel
                                                 (Bisa pilih banyak sekaligus)</p>
                                         </div>
                                         <input id="files" name="files[]" type="file" class="hidden" multiple
@@ -397,10 +399,10 @@
                                 </div>
 
                                 @error('files')
-                                    <div class="mt-2 text-sm text-red-500 font-medium">{{ $message }}</div>
+                                    <div class="mt-2 text-sm font-medium text-red-500">{{ $message }}</div>
                                 @enderror
                                 @error('files.*')
-                                    <div class="mt-2 text-sm text-red-500 font-medium">{{ $message }}</div>
+                                    <div class="mt-2 text-sm font-medium text-red-500">{{ $message }}</div>
                                 @enderror
                             </div>
                         </div>
