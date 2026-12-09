@@ -119,6 +119,10 @@
                                         {{ old('warna', $wip->warna) == 'Putih' ? 'selected' : '' }}>
                                         Putih
                                     </option>
+                                    <option value="Orange"
+                                        {{ old('warna', $wip->warna) == 'Orange' ? 'selected' : '' }}>
+                                        Orange
+                                    </option>
                                 </select>
                                 <x-input-error class="mt-2" :messages="$errors->get('warna')" />
                             </div>
