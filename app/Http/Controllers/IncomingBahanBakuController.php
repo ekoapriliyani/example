@@ -8,6 +8,7 @@ use App\Mail\MechanicalTestLotNotification;
 use App\Models\IncomingBahanBaku;
 use App\Models\IncomingBahanBakuInspeksi;
 use App\Models\MechanicalTest;
+use App\Models\MechanicalTestStandard;
 use App\Models\Supplier;
 use App\Models\User;
 use App\Services\SybaseService;
@@ -198,8 +199,9 @@ class IncomingBahanBakuController extends Controller
     public function show(IncomingBahanBaku $incomingbahanbaku)
     {
         $incomingbahanbaku->load('mechanicalTests');
+        $standard = MechanicalTestStandard::current();
 
-        return view('incomingbahanbaku.show', compact('incomingbahanbaku'));
+        return view('incomingbahanbaku.show', compact('incomingbahanbaku', 'standard'));
     }
 
     /**
@@ -456,8 +458,9 @@ class IncomingBahanBakuController extends Controller
     public function createMechanicalTest($id)
     {
         $incomingbahanbaku = IncomingBahanBaku::findOrFail($id);
+        $standard = MechanicalTestStandard::current();
 
-        return view('incomingbahanbaku.mechanical_test_create', compact('incomingbahanbaku'));
+        return view('incomingbahanbaku.mechanical_test_create', compact('incomingbahanbaku', 'standard'));
     }
 
     public function storeMechanicalTest(Request $request, $id)
@@ -478,6 +481,8 @@ class IncomingBahanBakuController extends Controller
             return redirect()->back()->with('error', 'Sesi login berakhir. Silakan login kembali.');
         }
 
+        $standard = MechanicalTestStandard::current();
+
         $mechanicalTest = MechanicalTest::create([
             'incoming_bahan_baku_id' => $id,
             'user_id' => Auth::id(),
@@ -486,6 +491,9 @@ class IncomingBahanBakuController extends Controller
             'hasil_coatingweight' => $validated['hasil_coatingweight'],
             'hasil_lilit' => $validated['hasil_lilit'],
             'hasil_puntir' => $validated['hasil_puntir'],
+            'standard_tensile' => $standard->standard_tensile,
+            'standard_coatingweight' => $standard->standard_coatingweight,
+            'standard_puntir' => $standard->standard_puntir,
             'status' => $validated['status'],
             'description1' => $validated['description1'],
             'description2' => $validated['description2'],
@@ -513,7 +521,9 @@ class IncomingBahanBakuController extends Controller
 
     public function editMechanicalTest(MechanicalTest $mechanicalTest)
     {
-        return view('incomingbahanbaku.mechanicaltest.edit', compact('mechanicalTest'));
+        $standard = MechanicalTestStandard::current();
+
+        return view('incomingbahanbaku.mechanicaltest.edit', compact('mechanicalTest', 'standard'));
     }
 
     public function updateMechanicalTest(Request $request, MechanicalTest $mechanicalTest)

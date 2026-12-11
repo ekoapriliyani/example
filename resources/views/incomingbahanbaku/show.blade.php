@@ -274,6 +274,17 @@
                             </svg>
                         </div>
                         <h3 class="text-lg font-bold text-gray-800">Hasil Mechanical Test</h3>
+                        <a href="{{ route('incomingbahanbaku.mechanical_test.standard.edit', ['incoming_bahan_baku_id' => $incomingbahanbaku->id]) }}"
+                            class="ml-auto inline-flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            Pengaturan Standard
+                        </a>
                     </div>
 
                     <div class="overflow-x-auto rounded-lg border border-gray-200">
@@ -364,15 +375,30 @@
                                         </td>
                                         <td class="px-4 py-3">{{ $test->user->name ?? 'N/A' }}</td>
                                         <td class="px-4 py-3 font-semibold">{{ $test->nomor_koil }}</td>
-                                        <td class="px-4 py-3 font-medium">{{ $test->hasil_tensile }} Mpa</td>
-                                        <td class="px-4 py-3">{{ $test->hasil_coatingweight }} g/m<sup>2</sup></td>
+                                        <td class="px-4 py-3 font-medium">
+                                            {{ $test->hasil_tensile }} Mpa
+                                            <div class="text-xs font-normal text-gray-400">
+                                                Std: {{ $test->standard_tensile ?: ($standard->standard_tensile ?: '-') }}
+                                            </div>
+                                        </td>
+                                        <td class="px-4 py-3">
+                                            {{ $test->hasil_coatingweight }} g/m<sup>2</sup>
+                                            <div class="text-xs text-gray-400">
+                                                Std: {{ $test->standard_coatingweight ?: ($standard->standard_coatingweight ?: '-') }}
+                                            </div>
+                                        </td>
                                         <td class="px-4 py-3">
                                             <span
                                                 class="{{ $test->hasil_lilit === 'OK' ? 'text-green-800 bg-green-200' : 'text-red-800 bg-red-200' }} inline-flex items-center rounded-full px-2 py-1 text-xs font-semibold">
                                                 {{ $test->hasil_lilit }}
                                             </span>
                                         </td>
-                                        <td class="px-4 py-3">{{ $test->hasil_puntir }} kali</td>
+                                        <td class="px-4 py-3">
+                                            {{ $test->hasil_puntir }} kali
+                                            <div class="text-xs text-gray-400">
+                                                Std: {{ $test->standard_puntir ?: ($standard->standard_puntir ?: '-') }}
+                                            </div>
+                                        </td>
                                         <td class="px-4 py-3 text-gray-600">{{ $test->description1 }}</td>
                                         <td class="px-4 py-3 text-gray-600">{{ $test->description2 }}</td>
                                         <td class="px-4 py-3">
@@ -633,6 +659,12 @@
         </div>
 
         {{-- Tabel Mechanical Test --}}
+        @php
+            $firstMechanical = $incomingbahanbaku->mechanicalTests->first();
+            $printStandardTensile = ($firstMechanical?->standard_tensile) ?: $standard->standard_tensile;
+            $printStandardCoating = ($firstMechanical?->standard_coatingweight) ?: $standard->standard_coatingweight;
+            $printStandardPuntir = ($firstMechanical?->standard_puntir) ?: $standard->standard_puntir;
+        @endphp
         <div style="margin-bottom: 20px;">
             <h3 style="font-family: Arial, sans-serif; font-size: 12pt; font-weight: bold; margin-bottom: 8px;">Hasil
                 Mechanical Test</h3>
@@ -646,13 +678,22 @@
                         </th>
                         <th style="border: 1px solid #000; padding: 5px; text-align: center; width: 8%;">No Koil</th>
                         <th style="border: 1px solid #000; padding: 5px; text-align: center; width: 10%;">Hasil Tensile
+                            @if ($printStandardTensile)
+                                <br><small style="font-weight: normal;">({{ $printStandardTensile }})</small>
+                            @endif
                         </th>
                         <th style="border: 1px solid #000; padding: 5px; text-align: center; width: 10%;">Coating
                             Weight
+                            @if ($printStandardCoating)
+                                <br><small style="font-weight: normal;">({{ $printStandardCoating }})</small>
+                            @endif
                         </th>
                         <th style="border: 1px solid #000; padding: 5px; text-align: center; width: 8%;">Hasil Lilit
                         </th>
                         <th style="border: 1px solid #000; padding: 5px; text-align: center; width: 8%;">Hasil Puntir
+                            @if ($printStandardPuntir)
+                                <br><small style="font-weight: normal;">({{ $printStandardPuntir }})</small>
+                            @endif
                         </th>
                         <th style="border: 1px solid #000; padding: 5px; text-align: center; width: 12%;">Description 1
                         </th>

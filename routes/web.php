@@ -54,6 +54,7 @@ use App\Http\Controllers\InspeksiWmWipController;
 use App\Http\Controllers\LabController;
 use App\Http\Controllers\LaporanIncomingController;
 use App\Http\Controllers\MaterialController;
+use App\Http\Controllers\MechanicalTestStandardController;
 use App\Http\Controllers\MesinController;
 use App\Http\Controllers\OutgoingController;
 use App\Http\Controllers\ProController;
@@ -889,6 +890,19 @@ Route::middleware(['auth'])->group(function () {
     | Mechanical Test
     |--------------------------------------------------------------------------
     */
+
+    Route::controller(MechanicalTestStandardController::class)->group(function () {
+
+        Route::get(
+            'incomingbahanbaku/mechanicaltest/standard',
+            'edit'
+        )->name('incomingbahanbaku.mechanical_test.standard.edit');
+
+        Route::put(
+            'incomingbahanbaku/mechanicaltest/standard',
+            'update'
+        )->name('incomingbahanbaku.mechanical_test.standard.update');
+    });
 
     Route::controller(IncomingBahanBakuController::class)->group(function () {
 
