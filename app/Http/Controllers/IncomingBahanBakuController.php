@@ -8,7 +8,6 @@ use App\Mail\MechanicalTestLotNotification;
 use App\Models\IncomingBahanBaku;
 use App\Models\IncomingBahanBakuInspeksi;
 use App\Models\MechanicalTest;
-use App\Models\MechanicalTestStandard;
 use App\Models\Supplier;
 use App\Models\User;
 use App\Services\SybaseService;
@@ -199,9 +198,8 @@ class IncomingBahanBakuController extends Controller
     public function show(IncomingBahanBaku $incomingbahanbaku)
     {
         $incomingbahanbaku->load('mechanicalTests');
-        $standard = MechanicalTestStandard::current();
 
-        return view('incomingbahanbaku.show', compact('incomingbahanbaku', 'standard'));
+        return view('incomingbahanbaku.show', compact('incomingbahanbaku'));
     }
 
     /**
@@ -458,9 +456,8 @@ class IncomingBahanBakuController extends Controller
     public function createMechanicalTest($id)
     {
         $incomingbahanbaku = IncomingBahanBaku::findOrFail($id);
-        $standard = MechanicalTestStandard::current();
 
-        return view('incomingbahanbaku.mechanical_test_create', compact('incomingbahanbaku', 'standard'));
+        return view('incomingbahanbaku.mechanical_test_create', compact('incomingbahanbaku'));
     }
 
     public function storeMechanicalTest(Request $request, $id)
@@ -516,9 +513,7 @@ class IncomingBahanBakuController extends Controller
 
     public function editMechanicalTest(MechanicalTest $mechanicalTest)
     {
-        $standard = MechanicalTestStandard::current();
-
-        return view('incomingbahanbaku.mechanicaltest.edit', compact('mechanicalTest', 'standard'));
+        return view('incomingbahanbaku.mechanicaltest.edit', compact('mechanicalTest'));
     }
 
     public function updateMechanicalTest(Request $request, MechanicalTest $mechanicalTest)

@@ -1,8 +1,6 @@
 <x-app-layout>
     @php
-        $backUrl = request()->filled('incoming_bahan_baku_id')
-            ? route('incomingbahanbaku.show', request('incoming_bahan_baku_id'))
-            : route('incomingbahanbaku.index');
+        $backUrl = route('incomingbahanbaku.show', $incomingbahanbaku->id);
     @endphp
 
     <x-slot name="header">
@@ -28,26 +26,27 @@
                         </div>
                     @endif
 
+                    <div class="mb-6 rounded-lg border border-indigo-100 bg-indigo-50 p-4 text-sm text-gray-700">
+                        Nomor Inspeksi:
+                        <span class="font-semibold text-gray-900">{{ $incomingbahanbaku->nomor_inspeksi }}</span>
+                    </div>
+
                     <p class="mb-6 text-sm text-gray-500">
-                        Isi Standard Requirement cukup sekali. Nilai ini akan otomatis muncul sebagai acuan pada
-                        form Tambah Mechanical Test dan disimpan sebagai snapshot pada setiap data baru.
+                        Standard Requirement ini hanya berlaku untuk nomor inspeksi di atas. Nilai ini otomatis
+                        muncul sebagai acuan pada form Tambah Mechanical Test dan header tabel/cetak.
                     </p>
 
-                    <form action="{{ route('incomingbahanbaku.mechanical_test.standard.update') }}" method="POST"
-                        class="space-y-6">
+                    <form
+                        action="{{ route('incomingbahanbaku.mechanical_test.standard.update', $incomingbahanbaku->id) }}"
+                        method="POST" class="space-y-6">
                         @csrf
                         @method('PUT')
-
-                        @if (request()->filled('incoming_bahan_baku_id'))
-                            <input type="hidden" name="incoming_bahan_baku_id"
-                                value="{{ request('incoming_bahan_baku_id') }}">
-                        @endif
 
                         <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                             <div>
                                 <x-input-label for="standard_tensile" :value="__('Standard Requirement - Hasil Tensile')" />
                                 <x-text-input id="standard_tensile" name="standard_tensile" type="text"
-                                    class="mt-1 block w-full" :value="old('standard_tensile', $standard->standard_tensile)"
+                                    class="mt-1 block w-full" :value="old('standard_tensile', $incomingbahanbaku->standard_tensile)"
                                     placeholder="Contoh: Min. 350 MPa" />
                                 <x-input-error class="mt-2" :messages="$errors->get('standard_tensile')" />
                             </div>
@@ -56,7 +55,7 @@
                                 <x-input-label for="standard_coatingweight"
                                     :value="__('Standard Requirement - Hasil Coating Weight')" />
                                 <x-text-input id="standard_coatingweight" name="standard_coatingweight" type="text"
-                                    class="mt-1 block w-full" :value="old('standard_coatingweight', $standard->standard_coatingweight)"
+                                    class="mt-1 block w-full" :value="old('standard_coatingweight', $incomingbahanbaku->standard_coatingweight)"
                                     placeholder="Contoh: Min. 60 g/m²" />
                                 <x-input-error class="mt-2" :messages="$errors->get('standard_coatingweight')" />
                             </div>
@@ -64,7 +63,7 @@
                             <div class="md:col-span-2">
                                 <x-input-label for="standard_puntir" :value="__('Standard Requirement - Hasil Puntir')" />
                                 <x-text-input id="standard_puntir" name="standard_puntir" type="text"
-                                    class="mt-1 block w-full" :value="old('standard_puntir', $standard->standard_puntir)"
+                                    class="mt-1 block w-full" :value="old('standard_puntir', $incomingbahanbaku->standard_puntir)"
                                     placeholder="Contoh: Min. 10 kali" />
                                 <x-input-error class="mt-2" :messages="$errors->get('standard_puntir')" />
                             </div>

@@ -274,7 +274,7 @@
                             </svg>
                         </div>
                         <h3 class="text-lg font-bold text-gray-800">Hasil Mechanical Test</h3>
-                        <a href="{{ route('incomingbahanbaku.mechanical_test.standard.edit', ['incoming_bahan_baku_id' => $incomingbahanbaku->id]) }}"
+                        <a href="{{ route('incomingbahanbaku.mechanical_test.standard.edit', $incomingbahanbaku->id) }}"
                             class="ml-auto inline-flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
                                 stroke="currentColor" stroke-width="2">
@@ -297,22 +297,22 @@
                                     <th class="px-4 py-3 font-semibold text-gray-900">Inspektor</th>
                                     <th class="px-4 py-3 font-semibold text-gray-900">No Koil</th>
                                     <th class="px-4 py-3 font-semibold text-gray-900">Hasil Tensile
-                                        @if ($standard->standard_tensile)
+                                        @if ($incomingbahanbaku->standard_tensile)
                                             <div class="text-xs font-normal text-gray-500">
-                                                ({{ $standard->standard_tensile }})</div>
+                                                ({{ $incomingbahanbaku->standard_tensile }})</div>
                                         @endif
                                     </th>
                                     <th class="px-4 py-3 font-semibold text-gray-900">Hasil Coating Weight
-                                        @if ($standard->standard_coatingweight)
+                                        @if ($incomingbahanbaku->standard_coatingweight)
                                             <div class="text-xs font-normal text-gray-500">
-                                                ({{ $standard->standard_coatingweight }})</div>
+                                                ({{ $incomingbahanbaku->standard_coatingweight }})</div>
                                         @endif
                                     </th>
                                     <th class="px-4 py-3 font-semibold text-gray-900">Hasil Lilit</th>
                                     <th class="px-4 py-3 font-semibold text-gray-900">Hasil Puntir
-                                        @if ($standard->standard_puntir)
+                                        @if ($incomingbahanbaku->standard_puntir)
                                             <div class="text-xs font-normal text-gray-500">
-                                                ({{ $standard->standard_puntir }})</div>
+                                                ({{ $incomingbahanbaku->standard_puntir }})</div>
                                         @endif
                                     </th>
                                     <th class="px-4 py-3 font-semibold text-gray-900">Description 1</th>
@@ -672,21 +672,21 @@
                         </th>
                         <th style="border: 1px solid #000; padding: 5px; text-align: center; width: 8%;">No Koil</th>
                         <th style="border: 1px solid #000; padding: 5px; text-align: center; width: 10%;">Hasil Tensile
-                            @if ($standard->standard_tensile)
-                                <br><small style="font-weight: normal;">({{ $standard->standard_tensile }})</small>
+                            @if ($incomingbahanbaku->standard_tensile)
+                                <br><small style="font-weight: normal;">({{ $incomingbahanbaku->standard_tensile }})</small>
                             @endif
                         </th>
                         <th style="border: 1px solid #000; padding: 5px; text-align: center; width: 10%;">Coating
                             Weight
-                            @if ($standard->standard_coatingweight)
-                                <br><small style="font-weight: normal;">({{ $standard->standard_coatingweight }})</small>
+                            @if ($incomingbahanbaku->standard_coatingweight)
+                                <br><small style="font-weight: normal;">({{ $incomingbahanbaku->standard_coatingweight }})</small>
                             @endif
                         </th>
                         <th style="border: 1px solid #000; padding: 5px; text-align: center; width: 8%;">Hasil Lilit
                         </th>
                         <th style="border: 1px solid #000; padding: 5px; text-align: center; width: 8%;">Hasil Puntir
-                            @if ($standard->standard_puntir)
-                                <br><small style="font-weight: normal;">({{ $standard->standard_puntir }})</small>
+                            @if ($incomingbahanbaku->standard_puntir)
+                                <br><small style="font-weight: normal;">({{ $incomingbahanbaku->standard_puntir }})</small>
                             @endif
                         </th>
                         <th style="border: 1px solid #000; padding: 5px; text-align: center; width: 12%;">Description 1

@@ -18,7 +18,7 @@
                         <div class="text-sm text-gray-600">
                             Standard Requirement dipakai otomatis sebagai acuan pengisian hasil.
                         </div>
-                        <a href="{{ route('incomingbahanbaku.mechanical_test.standard.edit', ['incoming_bahan_baku_id' => $incomingbahanbaku->id]) }}"
+                        <a href="{{ route('incomingbahanbaku.mechanical_test.standard.edit', $incomingbahanbaku->id) }}"
                             class="inline-flex items-center gap-2 rounded-md bg-indigo-600 px-3 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-indigo-700">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
                                 stroke="currentColor" stroke-width="2">
@@ -67,7 +67,7 @@
                             <input type="number" step="0.01" name="hasil_tensile"
                                 class="w-full border rounded px-3 py-2" required placeholder="0.00">
                             <p class="mt-1 text-xs text-gray-500">
-                                Standard: {{ $standard->standard_tensile ?: 'Belum diatur' }}
+                                Standard: {{ $incomingbahanbaku->standard_tensile ?: 'Belum diatur' }}
                             </p>
                         </div>
 
@@ -76,7 +76,7 @@
                             <input type="number" step="0.01" name="hasil_coatingweight"
                                 class="w-full border rounded px-3 py-2" required placeholder="0.00">
                             <p class="mt-1 text-xs text-gray-500">
-                                Standard: {{ $standard->standard_coatingweight ?: 'Belum diatur' }}
+                                Standard: {{ $incomingbahanbaku->standard_coatingweight ?: 'Belum diatur' }}
                             </p>
                         </div>
 
@@ -95,7 +95,7 @@
                             <input type="number" step="0.01" name="hasil_puntir"
                                 class="w-full border rounded px-3 py-2" required placeholder="0.00">
                             <p class="mt-1 text-xs text-gray-500">
-                                Standard: {{ $standard->standard_puntir ?: 'Belum diatur' }}
+                                Standard: {{ $incomingbahanbaku->standard_puntir ?: 'Belum diatur' }}
                             </p>
                         </div>
                         {{-- description jika NG --}}

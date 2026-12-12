@@ -2,46 +2,36 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\MechanicalTestStandard;
+use App\Models\IncomingBahanBaku;
 use Illuminate\Http\Request;
 
 class MechanicalTestStandardController extends Controller
 {
     /**
-     * Tampilkan form pengaturan Standard Requirement Mechanical Test.
+     * Tampilkan form pengaturan Standard Requirement Mechanical Test
+     * untuk nomor inspeksi tertentu.
      */
-    public function edit()
+    public function edit(IncomingBahanBaku $incomingbahanbaku)
     {
-        $standard = MechanicalTestStandard::current();
-
-        return view('incomingbahanbaku.mechanicaltest.standard', compact('standard'));
+        return view('incomingbahanbaku.mechanicaltest.standard', compact('incomingbahanbaku'));
     }
 
     /**
-     * Simpan pengaturan Standard Requirement Mechanical Test.
+     * Simpan pengaturan Standard Requirement Mechanical Test
+     * pada nomor inspeksi tertentu.
      */
-    public function update(Request $request)
+    public function update(Request $request, IncomingBahanBaku $incomingbahanbaku)
     {
         $validated = $request->validate([
             'standard_tensile' => 'nullable|string|max:255',
             'standard_coatingweight' => 'nullable|string|max:255',
             'standard_puntir' => 'nullable|string|max:255',
-            'incoming_bahan_baku_id' => 'nullable|integer',
         ]);
 
-        $incomingId = $validated['incoming_bahan_baku_id'] ?? null;
-        unset($validated['incoming_bahan_baku_id']);
-
-        MechanicalTestStandard::current()->update($validated);
-
-        if ($incomingId) {
-            return redirect()
-                ->route('incomingbahanbaku.show', $incomingId)
-                ->with('success', 'Standard Requirement Mechanical Test berhasil disimpan.');
-        }
+        $incomingbahanbaku->update($validated);
 
         return redirect()
-            ->route('incomingbahanbaku.mechanical_test.standard.edit')
+            ->route('incomingbahanbaku.show', $incomingbahanbaku->id)
             ->with('success', 'Standard Requirement Mechanical Test berhasil disimpan.');
     }
 }

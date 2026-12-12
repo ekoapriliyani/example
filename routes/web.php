@@ -894,12 +894,12 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(MechanicalTestStandardController::class)->group(function () {
 
         Route::get(
-            'incomingbahanbaku/mechanicaltest/standard',
+            'incomingbahanbaku/{incomingbahanbaku}/mechanicaltest/standard',
             'edit'
         )->name('incomingbahanbaku.mechanical_test.standard.edit');
 
         Route::put(
-            'incomingbahanbaku/mechanicaltest/standard',
+            'incomingbahanbaku/{incomingbahanbaku}/mechanicaltest/standard',
             'update'
         )->name('incomingbahanbaku.mechanical_test.standard.update');
     });
