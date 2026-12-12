@@ -53,7 +53,7 @@
                                 <x-text-input id="hasil_tensile" name="hasil_tensile" type="number" step="0.01"
                                     class="mt-1 block w-full" :value="old('hasil_tensile', $mechanicalTest->hasil_tensile)" required />
                                 <p class="mt-1 text-xs text-gray-500">
-                                    Standard: {{ $mechanicalTest->standard_tensile ?: ($standard->standard_tensile ?: 'Belum diatur') }}
+                                    Standard: {{ $standard->standard_tensile ?: 'Belum diatur' }}
                                 </p>
                                 <x-input-error class="mt-2" :messages="$errors->get('hasil_tensile')" />
                             </div>
@@ -63,7 +63,7 @@
                                 <x-text-input id="hasil_coatingweight" name="hasil_coatingweight" type="number"
                                     step="0.01" class="mt-1 block w-full" :value="old('hasil_coatingweight', $mechanicalTest->hasil_coatingweight)" required />
                                 <p class="mt-1 text-xs text-gray-500">
-                                    Standard: {{ $mechanicalTest->standard_coatingweight ?: ($standard->standard_coatingweight ?: 'Belum diatur') }}
+                                    Standard: {{ $standard->standard_coatingweight ?: 'Belum diatur' }}
                                 </p>
                                 <x-input-error class="mt-2" :messages="$errors->get('hasil_coatingweight')" />
                             </div>
@@ -89,7 +89,7 @@
                                 <x-text-input id="hasil_puntir" name="hasil_puntir" type="number"
                                     class="mt-1 block w-full" :value="old('hasil_puntir', $mechanicalTest->hasil_puntir)" required />
                                 <p class="mt-1 text-xs text-gray-500">
-                                    Standard: {{ $mechanicalTest->standard_puntir ?: ($standard->standard_puntir ?: 'Belum diatur') }}
+                                    Standard: {{ $standard->standard_puntir ?: 'Belum diatur' }}
                                 </p>
                                 <x-input-error class="mt-2" :messages="$errors->get('hasil_puntir')" />
                             </div>

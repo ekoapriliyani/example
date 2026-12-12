@@ -481,8 +481,6 @@ class IncomingBahanBakuController extends Controller
             return redirect()->back()->with('error', 'Sesi login berakhir. Silakan login kembali.');
         }
 
-        $standard = MechanicalTestStandard::current();
-
         $mechanicalTest = MechanicalTest::create([
             'incoming_bahan_baku_id' => $id,
             'user_id' => Auth::id(),
@@ -491,9 +489,6 @@ class IncomingBahanBakuController extends Controller
             'hasil_coatingweight' => $validated['hasil_coatingweight'],
             'hasil_lilit' => $validated['hasil_lilit'],
             'hasil_puntir' => $validated['hasil_puntir'],
-            'standard_tensile' => $standard->standard_tensile,
-            'standard_coatingweight' => $standard->standard_coatingweight,
-            'standard_puntir' => $standard->standard_puntir,
             'status' => $validated['status'],
             'description1' => $validated['description1'],
             'description2' => $validated['description2'],

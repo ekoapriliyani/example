@@ -296,10 +296,25 @@
                                     <th class="px-4 py-3 font-semibold text-gray-900">Status</th>
                                     <th class="px-4 py-3 font-semibold text-gray-900">Inspektor</th>
                                     <th class="px-4 py-3 font-semibold text-gray-900">No Koil</th>
-                                    <th class="px-4 py-3 font-semibold text-gray-900">Hasil Tensile</th>
-                                    <th class="px-4 py-3 font-semibold text-gray-900">Hasil Coating Weight</th>
+                                    <th class="px-4 py-3 font-semibold text-gray-900">Hasil Tensile
+                                        @if ($standard->standard_tensile)
+                                            <div class="text-xs font-normal text-gray-500">
+                                                ({{ $standard->standard_tensile }})</div>
+                                        @endif
+                                    </th>
+                                    <th class="px-4 py-3 font-semibold text-gray-900">Hasil Coating Weight
+                                        @if ($standard->standard_coatingweight)
+                                            <div class="text-xs font-normal text-gray-500">
+                                                ({{ $standard->standard_coatingweight }})</div>
+                                        @endif
+                                    </th>
                                     <th class="px-4 py-3 font-semibold text-gray-900">Hasil Lilit</th>
-                                    <th class="px-4 py-3 font-semibold text-gray-900">Hasil Puntir</th>
+                                    <th class="px-4 py-3 font-semibold text-gray-900">Hasil Puntir
+                                        @if ($standard->standard_puntir)
+                                            <div class="text-xs font-normal text-gray-500">
+                                                ({{ $standard->standard_puntir }})</div>
+                                        @endif
+                                    </th>
                                     <th class="px-4 py-3 font-semibold text-gray-900">Description 1</th>
                                     <th class="px-4 py-3 font-semibold text-gray-900">Description 2</th>
                                     <th class="px-4 py-3 font-semibold text-gray-900">Lot Number</th>
@@ -375,30 +390,15 @@
                                         </td>
                                         <td class="px-4 py-3">{{ $test->user->name ?? 'N/A' }}</td>
                                         <td class="px-4 py-3 font-semibold">{{ $test->nomor_koil }}</td>
-                                        <td class="px-4 py-3 font-medium">
-                                            {{ $test->hasil_tensile }} Mpa
-                                            <div class="text-xs font-normal text-gray-400">
-                                                Std: {{ $test->standard_tensile ?: ($standard->standard_tensile ?: '-') }}
-                                            </div>
-                                        </td>
-                                        <td class="px-4 py-3">
-                                            {{ $test->hasil_coatingweight }} g/m<sup>2</sup>
-                                            <div class="text-xs text-gray-400">
-                                                Std: {{ $test->standard_coatingweight ?: ($standard->standard_coatingweight ?: '-') }}
-                                            </div>
-                                        </td>
+                                        <td class="px-4 py-3 font-medium">{{ $test->hasil_tensile }} Mpa</td>
+                                        <td class="px-4 py-3">{{ $test->hasil_coatingweight }} g/m<sup>2</sup></td>
                                         <td class="px-4 py-3">
                                             <span
                                                 class="{{ $test->hasil_lilit === 'OK' ? 'text-green-800 bg-green-200' : 'text-red-800 bg-red-200' }} inline-flex items-center rounded-full px-2 py-1 text-xs font-semibold">
                                                 {{ $test->hasil_lilit }}
                                             </span>
                                         </td>
-                                        <td class="px-4 py-3">
-                                            {{ $test->hasil_puntir }} kali
-                                            <div class="text-xs text-gray-400">
-                                                Std: {{ $test->standard_puntir ?: ($standard->standard_puntir ?: '-') }}
-                                            </div>
-                                        </td>
+                                        <td class="px-4 py-3">{{ $test->hasil_puntir }} kali</td>
                                         <td class="px-4 py-3 text-gray-600">{{ $test->description1 }}</td>
                                         <td class="px-4 py-3 text-gray-600">{{ $test->description2 }}</td>
                                         <td class="px-4 py-3">
@@ -659,12 +659,6 @@
         </div>
 
         {{-- Tabel Mechanical Test --}}
-        @php
-            $firstMechanical = $incomingbahanbaku->mechanicalTests->first();
-            $printStandardTensile = ($firstMechanical?->standard_tensile) ?: $standard->standard_tensile;
-            $printStandardCoating = ($firstMechanical?->standard_coatingweight) ?: $standard->standard_coatingweight;
-            $printStandardPuntir = ($firstMechanical?->standard_puntir) ?: $standard->standard_puntir;
-        @endphp
         <div style="margin-bottom: 20px;">
             <h3 style="font-family: Arial, sans-serif; font-size: 12pt; font-weight: bold; margin-bottom: 8px;">Hasil
                 Mechanical Test</h3>
@@ -678,21 +672,21 @@
                         </th>
                         <th style="border: 1px solid #000; padding: 5px; text-align: center; width: 8%;">No Koil</th>
                         <th style="border: 1px solid #000; padding: 5px; text-align: center; width: 10%;">Hasil Tensile
-                            @if ($printStandardTensile)
-                                <br><small style="font-weight: normal;">({{ $printStandardTensile }})</small>
+                            @if ($standard->standard_tensile)
+                                <br><small style="font-weight: normal;">({{ $standard->standard_tensile }})</small>
                             @endif
                         </th>
                         <th style="border: 1px solid #000; padding: 5px; text-align: center; width: 10%;">Coating
                             Weight
-                            @if ($printStandardCoating)
-                                <br><small style="font-weight: normal;">({{ $printStandardCoating }})</small>
+                            @if ($standard->standard_coatingweight)
+                                <br><small style="font-weight: normal;">({{ $standard->standard_coatingweight }})</small>
                             @endif
                         </th>
                         <th style="border: 1px solid #000; padding: 5px; text-align: center; width: 8%;">Hasil Lilit
                         </th>
                         <th style="border: 1px solid #000; padding: 5px; text-align: center; width: 8%;">Hasil Puntir
-                            @if ($printStandardPuntir)
-                                <br><small style="font-weight: normal;">({{ $printStandardPuntir }})</small>
+                            @if ($standard->standard_puntir)
+                                <br><small style="font-weight: normal;">({{ $standard->standard_puntir }})</small>
                             @endif
                         </th>
                         <th style="border: 1px solid #000; padding: 5px; text-align: center; width: 12%;">Description 1
